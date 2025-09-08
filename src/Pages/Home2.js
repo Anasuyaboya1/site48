@@ -278,12 +278,20 @@ const Home2 = () => {
     return () => intervals.forEach((i) => clearInterval(i));
   }, []);
 
-  return (
-    <div className={themedClass(
-      "font-sans min-h-screen transition-colors duration-500",
-      "bg-gray-900 text-gray-100",
-      "bg-white text-gray-800"
-    )}>
+    // RTL support
+    const rtlLangs = ["ar", "he"];
+    const dir = rtlLangs.includes(language) ? "rtl" : "ltr";
+
+    return (
+      <div
+        className={themedClass(
+          "font-sans min-h-screen transition-colors duration-500",
+          "bg-gray-900 text-gray-100",
+          "bg-white text-gray-800"
+        )}
+        dir={dir}
+        style={{ direction: dir }}
+      >
       
 
       {/* Section 1: Hero Banner */}
@@ -311,7 +319,7 @@ const Home2 = () => {
   >
     {/* Animated Heading */}
     <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-wide animate-bounce">
-      {t('heroTitle')} <span className="text-[#FF7043]">Wellness</span>
+      {t('heroTitle')}
     </h1>
 
     {/* Subtitle with fade effect */}
@@ -334,6 +342,87 @@ const Home2 = () => {
 </section>
 
 
+{/* Section 3: About Us */}
+        <section
+  className={themedClass(
+    "relative w-full py-28 px-6 md:px-16 overflow-hidden transition-colors duration-500",
+    "bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900", // dark background
+    "bg-gradient-to-br from-orange-50 via-white to-orange-100"  // light background
+  )}
+>
+  {/* Soft Glow Background */}
+  <div className={themedClass(
+    "absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl opacity-20",
+    "bg-gray-700", // dark glow
+    "bg-orange-200" // light glow
+  )}></div>
+  <div className={themedClass(
+    "absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full blur-3xl opacity-20",
+    "bg-gray-600", 
+    "bg-orange-300"
+  )}></div>
+
+  <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
+    {/* Left Content */}
+    <motion.div
+      initial={{ opacity: 0, x: -80 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+    >
+  {/* Removed featured badge for consistency with Home1 */}
+
+      <h2 className={themedClass(
+        "text-4xl md:text-6xl font-extrabold leading-tight mb-6",
+        "text-gray-100", // dark text
+        "text-gray-900"  // light text
+      )}>
+        <span className={themedClass(
+          "bg-clip-text text-transparent bg-gradient-to-r",
+          "from-orange-500 to-orange-700", // dark gradient
+          "from-orange-500 to-orange-700"  // light gradient
+        )}>
+          {t("aboutHeading")}
+        </span>
+      </h2>
+
+      <p className={themedClass(
+        "text-lg leading-relaxed mb-8",
+        "text-gray-300", // dark paragraph
+        "text-gray-700"  // light paragraph
+      )}>
+        {t("aboutParagraph")}
+      </p>
+
+  {/* Removed learnMore button for consistency with Home1 */}
+    </motion.div>
+
+    {/* Right Image */}
+    <motion.div
+      className="relative overflow-hidden rounded-3xl shadow-2xl"
+      initial={{ opacity: 0, x: 80 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+    >
+      <motion.div
+        className={themedClass(
+          "absolute inset-0",
+          "bg-gray-700", // dark overlay
+          "bg-orange-200" // light overlay
+        )}
+        initial={{ x: 0 }}
+        whileInView={{ x: "100%" }}
+        transition={{ duration: 1 }}
+      />
+      <img
+        src={image7}
+        alt="wellness"
+        className="w-full h-[420px] object-cover"
+      />
+    </motion.div>
+  </div>
+</section>
 
 
       {/* Section 2: Our Services */}
@@ -459,109 +548,7 @@ const Home2 = () => {
 </section>
 
 
-      {/* Section 3: About Us */}
-        <section
-  className={themedClass(
-    "relative w-full py-28 px-6 md:px-16 overflow-hidden transition-colors duration-500",
-    "bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900", // dark background
-    "bg-gradient-to-br from-orange-50 via-white to-orange-100"  // light background
-  )}
->
-  {/* Soft Glow Background */}
-  <div className={themedClass(
-    "absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl opacity-20",
-    "bg-gray-700", // dark glow
-    "bg-orange-200" // light glow
-  )}></div>
-  <div className={themedClass(
-    "absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full blur-3xl opacity-20",
-    "bg-gray-600", 
-    "bg-orange-300"
-  )}></div>
-
-  <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
-    {/* Left Content */}
-    <motion.div
-      initial={{ opacity: 0, x: -80 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1 }}
-    >
-      <motion.span
-        className={themedClass(
-          "inline-block px-4 py-1 text-sm rounded-full font-semibold mb-4",
-          "bg-gray-700 text-gray-300", // dark
-          "bg-orange-100 text-orange-600" // light
-        )}
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        {t("featured")}
-      </motion.span>
-
-      <h2 className={themedClass(
-        "text-4xl md:text-6xl font-extrabold leading-tight mb-6",
-        "text-gray-100", // dark text
-        "text-gray-900"  // light text
-      )}>
-        <span className={themedClass(
-          "bg-clip-text text-transparent bg-gradient-to-r",
-          "from-orange-500 to-orange-700", // dark gradient
-          "from-orange-500 to-orange-700"  // light gradient
-        )}>
-          {t("aboutHeading")}
-        </span>
-      </h2>
-
-      <p className={themedClass(
-        "text-lg leading-relaxed mb-8",
-        "text-gray-300", // dark paragraph
-        "text-gray-700"  // light paragraph
-      )}>
-        {t("aboutParagraph")}
-      </p>
-
-      <motion.button
-        className={themedClass(
-          "px-8 py-3 font-semibold rounded-full shadow-md transition-transform hover:scale-105",
-          "bg-orange-500 text-white hover:bg-orange-600", // dark button
-          "bg-orange-500 text-white hover:bg-orange-600"  // light button
-        )}
-        whileHover={{ scale: 1.1 }}
-      >
-        {t("learnMore")}
-      </motion.button>
-    </motion.div>
-
-    {/* Right Image */}
-    <motion.div
-      className="relative overflow-hidden rounded-3xl shadow-2xl"
-      initial={{ opacity: 0, x: 80 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1 }}
-    >
-      <motion.div
-        className={themedClass(
-          "absolute inset-0",
-          "bg-gray-700", // dark overlay
-          "bg-orange-200" // light overlay
-        )}
-        initial={{ x: 0 }}
-        whileInView={{ x: "100%" }}
-        transition={{ duration: 1 }}
-      />
-      <img
-        src={image7}
-        alt="wellness"
-        className="w-full h-[420px] object-cover"
-      />
-    </motion.div>
-  </div>
-</section>
-
+      
       {/* Section 4: Why Choose Us */}
      <section
   className={themedClass(
@@ -602,24 +589,18 @@ const Home2 = () => {
     )}>
       {t("testimonialsHeading")}
     </h2>
-    <p className={themedClass(
-      "text-base md:text-lg max-w-2xl mx-auto",
-      "text-gray-300", // dark text
-      "text-gray-700"  // light text
-    )}>
-      Hear what our clients say about their wellness journey!
-    </p>
+  {/* Removed hardcoded testimonial intro for consistency with Home1 */}
   </motion.div>
 
   {/* Large Organic-shaped Cards */}
   <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-12 px-6">
-    {testimonials.map((tst, i) => (
+    {[1, 2, 3].map((i) => (
       <motion.div
         key={i}
         className={themedClass(
           "relative w-96 h-[400px] backdrop-blur-lg rounded-[45%_55%_35%_65%] shadow-2xl flex flex-col justify-center px-8 py-8 cursor-pointer hover:scale-105 hover:rotate-2 transition-transform duration-500",
-          "bg-gray-800/80", // dark card
-          "bg-orange-100/80" // light card
+          "bg-gray-800/80",
+          "bg-orange-100/80"
         )}
         initial={{ opacity: 0, x: i % 2 === 0 ? -100 : 100, rotate: i % 2 === 0 ? -8 : 8 }}
         whileInView={{ opacity: 1, x: 0, rotate: 0 }}
@@ -628,32 +609,27 @@ const Home2 = () => {
       >
         <p className={themedClass(
           "italic text-center mb-4",
-          "text-gray-300", // dark
-          "text-gray-800"  // light
-        )}>"{tst.text}"</p>
+          "text-gray-300",
+          "text-gray-800"
+        )}>
+          "{t(`testimonial${i}`)}"
+        </p>
         <h4 className={themedClass(
           "font-bold text-center mb-1",
-          "text-orange-400", // dark
-          "text-orange-700"  // light
-        )}>{tst.name}</h4>
+          "text-orange-400",
+          "text-orange-700"
+        )}>{t(`name${i}`)}</h4>
         <span className={themedClass(
           "text-sm text-center mb-2",
-          "text-gray-400", // dark
-          "text-gray-600"  // light
-        )}>{tst.position}</span>
-        {/* Highlight */}
-        <p className={themedClass(
-          "text-center text-sm font-semibold",
-          "text-orange-300", // dark
-          "text-orange-800"  // light
-        )}>"{tst.highlight}"</p>
-
+          "text-gray-400",
+          "text-gray-600"
+        )}>{t(`position${i}`)}</span>
         {/* Accent glowing blobs */}
         <motion.div
           className={themedClass(
             "absolute -top-4 -left-4 w-16 h-16 rounded-full blur-2xl",
-            "bg-orange-500 opacity-40", // dark
-            "bg-orange-400 opacity-40"  // light
+            "bg-orange-500 opacity-40",
+            "bg-orange-400 opacity-40"
           )}
           animate={{ rotate: [0, 360] }}
           transition={{ duration: 8, repeat: Infinity }}
@@ -661,8 +637,8 @@ const Home2 = () => {
         <motion.div
           className={themedClass(
             "absolute -bottom-4 -right-4 w-20 h-20 rounded-full blur-3xl",
-            "bg-orange-600 opacity-30", // dark
-            "bg-orange-500 opacity-30"  // light
+            "bg-orange-600 opacity-30",
+            "bg-orange-500 opacity-30"
           )}
           animate={{ rotate: [360, 0] }}
           transition={{ duration: 10, repeat: Infinity }}
@@ -734,31 +710,12 @@ const Home2 = () => {
     )}>
       {t("blogHeading")}
     </h2>
-    <p className={themedClass(
-      "max-w-2xl mx-auto text-base md:text-lg",
-      "text-gray-300", // dark text
-      "text-gray-700"  // light text
-    )}>
-      Get inspired with our latest insights and wellness stories.
-    </p>
+  {/* Removed hardcoded blog intro for consistency with Home1 */}
   </motion.div>
 
   {/* Dynamic Blog Entries with justified paragraph */}
   <div className="relative z-10 flex flex-col md:flex-row justify-around items-start gap-12">
-    {[
-      { 
-        title: t('blogCard1'), 
-        desc: `${t('blogCardDesc')} Learn healthy recipes and mindful living habits. Practical tips to improve your daily wellness routine.` 
-      },
-      { 
-        title: t('blogCard2'), 
-        desc: `${t('blogCardDesc')} Delicious, nutritious meals for every lifestyle. Easy-to-follow plans to energize your body and mind.` 
-      },
-      { 
-        title: t('blogCard3'), 
-        desc: `${t('blogCardDesc')} Expert advice on workouts and fitness routines. Boost your strength, flexibility, and mental clarity.` 
-      }
-    ].map((item, i) => (
+    {[1, 2, 3].map((i) => (
       <motion.div
         key={i}
         className="relative w-full md:w-1/3 p-6 text-justify"
@@ -774,8 +731,8 @@ const Home2 = () => {
           style={{
             background: themedClass(
               "",
-              "linear-gradient(90deg, #FF7F50, #FFA500)", // dark
-              "linear-gradient(90deg, #FF7F50, #FFA500)"  // light
+              "linear-gradient(90deg, #FF7F50, #FFA500)",
+              "linear-gradient(90deg, #FF7F50, #FFA500)"
             )
           }}
           animate={{ x: [0, 10, -10, 0] }}
@@ -783,14 +740,14 @@ const Home2 = () => {
         />
         <h3 className={themedClass(
           "text-2xl font-bold mb-2",
-          "text-orange-400", // dark
-          "text-orange-600"  // light
-        )}>{item.title}</h3>
+          "text-orange-400",
+          "text-orange-600"
+        )}>{t(`blogCard${i}`)}</h3>
         <p className={themedClass(
           "",
-          "text-gray-300", // dark
-          "text-gray-700"  // light
-        )}>{item.desc}</p>
+          "text-gray-300",
+          "text-gray-700"
+        )}>{t('blogCardDesc')}</p>
       </motion.div>
     ))}
   </div>

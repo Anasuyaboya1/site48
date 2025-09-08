@@ -265,7 +265,7 @@ export default function ArticlesPage() {
         <div className="flex-1">
           <img
             src={morningImage}
-            alt="Morning Routine"
+            alt={t("article1Title", language)}
             className="rounded-xl shadow-lg w-full h-[550px] object-cover"
           />
         </div>
@@ -273,8 +273,8 @@ export default function ArticlesPage() {
           <h3
             className={themedClass(
               "text-3xl font-bold mb-4",
-              "text-green-300",
-              "text-green-700"
+              "text-orange-300",
+              "text-orange-700"
             )}
           >
             {t("article1Title", language)}
@@ -282,7 +282,7 @@ export default function ArticlesPage() {
           <p className="mb-6 leading-relaxed text-justify">
             {t("article1Desc", language)}
           </p>
-          <ul className="list-disc ml-6 mb-6 space-y-2">
+          <ul className="list-disc ml-6 mb-6 space-y-2" style={{ direction: dir }}>
             {t("article1List", language).map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
@@ -295,7 +295,7 @@ export default function ArticlesPage() {
         <div className="flex-1">
           <img
             src={foodImage}
-            alt="Mindful Eating"
+            alt={t("article2Title", language)}
             className="rounded-xl shadow-lg w-full h-auto object-cover"
           />
         </div>
@@ -303,8 +303,8 @@ export default function ArticlesPage() {
           <h3
             className={themedClass(
               "text-3xl font-bold mb-4",
-              "text-green-300",
-              "text-green-700"
+              "text-orange-300",
+              "text-orange-700"
             )}
           >
             {t("article2Title", language)}
@@ -312,7 +312,7 @@ export default function ArticlesPage() {
           <p className="mb-6 leading-relaxed text-justify">
             {t("article2Desc", language)}
           </p>
-          <ul className="list-disc ml-6 mb-6 space-y-2">
+          <ul className="list-disc ml-6 mb-6 space-y-2" style={{ direction: dir }}>
             {t("article2List", language).map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
@@ -325,19 +325,19 @@ export default function ArticlesPage() {
         className={themedClass(
           "py-16 px-4 text-center w-full",
           "bg-[#1E2A38]",
-          "bg-green-50"
+          "bg-orange-50"
         )}
       >
         <h2
           className={themedClass(
             "text-4xl font-bold mb-12",
-            "text-green-300",
-            "text-green-700"
+            "text-orange-300",
+            "text-orange-700"
           )}
         >
           {t("tipsTitle", language)}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 w-full" style={{ direction: dir }}>
           {t("tips", language).map((tip, i) => (
             <div key={i} className="group flip-card">
               <div className="flip-card-inner group-hover:rotate-y-180">
@@ -345,8 +345,8 @@ export default function ArticlesPage() {
                 <div
                   className={themedClass(
                     "flip-card-front flex flex-col items-center justify-center p-6",
-                    "bg-[#22304a] text-green-300",
-                    "bg-white text-green-700"
+                    "bg-[#22304a] text-orange-300",
+                    "bg-white text-orange-700"
                   )}
                 >
                   <span className="text-6xl mb-4">{tip.icon}</span>
@@ -356,8 +356,8 @@ export default function ArticlesPage() {
                 <div
                   className={themedClass(
                     "flip-card-back flex items-center justify-center p-6",
-                    "bg-green-700 text-white",
-                    "bg-green-100 text-gray-800"
+                    "bg-orange-700 text-white",
+                    "bg-orange-100 text-gray-800"
                   )}
                 >
                   <p className="text-lg leading-relaxed">{tip.desc}</p>

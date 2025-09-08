@@ -15,7 +15,6 @@ import {
 const THEME_KEY = "theme";
 const LANGUAGE_KEY = "language";
 
-// Translations for all texts
 const translations = {
   en: {
     userTable: "User Data Table",
@@ -102,19 +101,19 @@ const styles = {
       }
     }
     tr:hover {
-      background-color: #004d00 !important;
+      background-color: #FF6600 !important;
       color: white !important;
       transition: background-color 0.3s, color 0.3s;
       cursor: pointer;
     }
     .card-hover:hover {
       transform: translateY(-6px);
-      box-shadow: 0 10px 20px rgba(0,77,0,0.6);
+      box-shadow: 0 10px 20px rgba(255,102,0,0.6);
       transition: transform 0.3s, box-shadow 0.3s;
       cursor: pointer;
     }
     .activity-item:hover {
-      background-color: #e6ffe6;
+      background-color: #FFE6CC;
       transition: background-color 0.3s;
       cursor: default;
     }
@@ -122,7 +121,6 @@ const styles = {
 };
 
 const AdminDashboard = () => {
-  // Theme state and effect (no toggle button here)
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem(THEME_KEY) || "light";
@@ -130,7 +128,6 @@ const AdminDashboard = () => {
     return "light";
   });
 
-  // Language state and effect
   const [language, setLanguage] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem(LANGUAGE_KEY) || "en";
@@ -140,33 +137,24 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const handleThemeChange = () => {
-        const newTheme = localStorage.getItem(THEME_KEY) || "light";
-        setTheme(newTheme);
-      };
-      window.addEventListener("theme-changed", handleThemeChange);
-      window.addEventListener("storage", handleThemeChange);
+      const handleThemeChange = () => setTheme(localStorage.getItem(THEME_KEY) || "light");
+      const handleLanguageChange = () => setLanguage(localStorage.getItem(LANGUAGE_KEY) || "en");
 
-      // Listen for language changes from header
-      const handleLanguageChange = () => {
-        const newLang = localStorage.getItem(LANGUAGE_KEY) || "en";
-        setLanguage(newLang);
-      };
+      window.addEventListener("theme-changed", handleThemeChange);
       window.addEventListener("language-changed", handleLanguageChange);
+      window.addEventListener("storage", handleThemeChange);
       window.addEventListener("storage", handleLanguageChange);
 
       return () => {
         window.removeEventListener("theme-changed", handleThemeChange);
-        window.removeEventListener("storage", handleThemeChange);
         window.removeEventListener("language-changed", handleLanguageChange);
+        window.removeEventListener("storage", handleThemeChange);
         window.removeEventListener("storage", handleLanguageChange);
       };
     }
   }, []);
 
-  const themedClass = (base, dark, light) =>
-    `${base} ${theme === "dark" ? dark : light}`;
-
+  const themedClass = (base, dark, light) => `${base} ${theme === "dark" ? dark : light}`;
   const dir = rtlLangs.includes(language) ? "rtl" : "ltr";
 
   const [allUserData, setAllUserData] = useState([]);
@@ -235,8 +223,8 @@ const AdminDashboard = () => {
     return (
       <div dir={dir} className={themedClass(
         "min-h-screen flex items-center justify-center",
-        "bg-gray-900 text-green-100",
-        "bg-green-50 text-green-900"
+        "bg-gray-900 text-orange-100",
+        "bg-orange-50 text-orange-900"
       )}>
         <p style={{ fontSize: 18, textAlign: "center" }}>{t("noUsers", language)}</p>
       </div>
@@ -245,23 +233,38 @@ const AdminDashboard = () => {
 
   const loginData = {
     labels: loginStats.labels,
-    datasets: [{ label: t("loginGraphTitle", language), data: loginStats.data, backgroundColor: "rgba(0,77,0,0.8)", borderRadius: 4 }],
+    datasets: [{
+      label: t("loginGraphTitle", language),
+      data: loginStats.data,
+      backgroundColor: "rgba(255,102,0,0.8)",
+      borderRadius: 4
+    }],
   };
+
+  const signupData = {
+    labels: signupStats.labels,
+    datasets: [{
+      label: t("signupGraphTitle", language),
+      data: signupStats.data,
+      fill: false,
+      borderColor: "rgba(255,102,0,0.9)",
+      backgroundColor: "rgba(255,102,0,0.5)",
+      tension: 0.3,
+      pointRadius: 6
+    }],
+  };
+
   const chartOptions = {
     responsive: true,
     plugins: {
-      legend: { labels: { color: theme === "dark" ? "#e6ffe6" : "#004d00" }, position: "top" },
-      title: { display: true, font: { size: 22, weight: "bold" }, color: theme === "dark" ? "#e6ffe6" : "#004d00" },
+      legend: { labels: { color: theme === "dark" ? "#FFE6CC" : "#FF6600" }, position: "top" },
+      title: { display: true, font: { size: 22, weight: "bold" }, color: theme === "dark" ? "#FFE6CC" : "#FF6600" },
       tooltip: { mode: "index", intersect: false },
     },
     scales: {
-      x: { ticks: { color: theme === "dark" ? "#e6ffe6" : "#004d00", maxRotation: 90, minRotation: 45 }, grid: { color: theme === "dark" ? "#22304a" : "#d0f0d0" } },
-      y: { ticks: { color: theme === "dark" ? "#e6ffe6" : "#004d00" }, grid: { color: theme === "dark" ? "#22304a" : "#d0f0d0" }, beginAtZero: true },
+      x: { ticks: { color: theme === "dark" ? "#FFE6CC" : "#FF6600", maxRotation: 90, minRotation: 45 }, grid: { color: theme === "dark" ? "#33211A" : "#FFE6CC" } },
+      y: { ticks: { color: theme === "dark" ? "#FFE6CC" : "#FF6600" }, grid: { color: theme === "dark" ? "#33211A" : "#FFE6CC" }, beginAtZero: true },
     },
-  };
-  const signupData = {
-    labels: signupStats.labels,
-    datasets: [{ label: t("signupGraphTitle", language), data: signupStats.data, fill: false, borderColor: "rgba(0,77,0,0.9)", backgroundColor: "rgba(0,77,0,0.5)", tension: 0.3, pointRadius: 6 }],
   };
 
   return (
@@ -269,8 +272,8 @@ const AdminDashboard = () => {
       <style>{styles.keyframes}</style>
       <div dir={dir} className={themedClass(
         "min-h-screen py-10 px-2",
-        "bg-gray-900 text-green-100",
-        "bg-green-50 text-green-900"
+        "bg-gray-900 text-orange-100",
+        "bg-orange-50 text-orange-900"
       )}>
         <div className={themedClass(
           "max-w-4xl md:max-w-5xl mx-auto p-4 md:p-8 rounded-xl shadow-lg",
@@ -281,25 +284,25 @@ const AdminDashboard = () => {
           {/* User Data Table */}
           <section className={themedClass(
             "mb-12 p-4 md:p-8 rounded-xl shadow",
-            "bg-[#22304a]",
-            "bg-green-100"
+            "bg-[#33211A]",
+            "bg-orange-100"
           )} style={fadeInUp}>
             <h2 className={themedClass(
               "mb-6 font-bold text-2xl",
-              "text-green-200",
-              "text-green-700"
+              "text-orange-200",
+              "text-orange-700"
             )}>{t("userTable", language)}</h2>
             <div style={{ overflowX: "auto" }}>
               <table className={themedClass(
                 "w-full border-collapse min-w-[600px] text-base",
-                "text-green-100",
-                "text-green-900"
+                "text-orange-100",
+                "text-orange-900"
               )}>
                 <thead>
                   <tr className={themedClass(
                     "",
-                    "bg-green-800 text-white",
-                    "bg-green-600 text-white"
+                    "bg-orange-800 text-white",
+                    "bg-orange-600 text-white"
                   )}>
                     <th className="p-3 text-left">{t("name", language)}</th>
                     <th className="p-3 text-left">{t("email", language)}</th>
@@ -308,7 +311,7 @@ const AdminDashboard = () => {
                 </thead>
                 <tbody>
                   {allUserData.map((u, idx) => (
-                    <tr key={idx} className="table-row-hover" style={{ borderBottom: "1px solid #cbd5e1", backgroundColor: idx % 2 === 0 ? (theme === "dark" ? "#22304a" : "#f5fff5") : (theme === "dark" ? "#1E2A38" : "#e6ffe6") }}>
+                    <tr key={idx} style={{ borderBottom: "1px solid #cbd5e1", backgroundColor: idx % 2 === 0 ? (theme === "dark" ? "#33211A" : "#fff4e6") : (theme === "dark" ? "#1E2A38" : "#FFE6CC") }}>
                       <td className="p-3">{u.name}</td>
                       <td className="p-3">{u.email}</td>
                       <td className="p-3">{u.loginTime !== "N/A" ? new Date(u.loginTime).toLocaleString() : "—"}</td>
@@ -323,12 +326,12 @@ const AdminDashboard = () => {
           <section className={themedClass(
             "mb-12 p-4 md:p-8 rounded-xl shadow",
             "bg-[#1E2A38]",
-            "bg-green-50"
+            "bg-orange-50"
           )} style={fadeInUp}>
             <h2 className={themedClass(
               "mb-6 font-bold text-2xl",
-              "text-green-200",
-              "text-green-700"
+              "text-orange-200",
+              "text-orange-700"
             )}>{t("loginGraph", language)}</h2>
             <Bar data={loginData} options={{ ...chartOptions, plugins: { ...chartOptions.plugins, title: { ...chartOptions.plugins.title, text: t("loginGraphTitle", language) } } }} />
           </section>
@@ -336,13 +339,13 @@ const AdminDashboard = () => {
           {/* Signup Chart */}
           <section className={themedClass(
             "mb-12 p-4 md:p-8 rounded-xl shadow",
-            "bg-[#22304a]",
-            "bg-green-100"
+            "bg-[#33211A]",
+            "bg-orange-100"
           )} style={fadeInUp}>
             <h2 className={themedClass(
               "mb-6 font-bold text-2xl",
-              "text-green-200",
-              "text-green-700"
+              "text-orange-200",
+              "text-orange-700"
             )}>{t("signupTrends", language)}</h2>
             <Line data={signupData} options={{ ...chartOptions, plugins: { ...chartOptions.plugins, title: { ...chartOptions.plugins.title, text: t("signupGraphTitle", language) } } }} />
           </section>
@@ -351,12 +354,12 @@ const AdminDashboard = () => {
           <section className={themedClass(
             "flex flex-col md:flex-row gap-6 mb-10 p-4 md:p-8 rounded-xl shadow",
             "bg-[#1E2A38]",
-            "bg-green-50"
+            "bg-orange-50"
           )} style={fadeInUp}>
             <div className={themedClass(
               "flex-1 card-hover p-6 rounded-xl text-center shadow",
-              "bg-green-800 text-white",
-              "bg-green-600 text-white"
+              "bg-orange-800 text-white",
+              "bg-orange-600 text-white"
             )}>
               <h3 className="mb-2 font-bold">{t("activeUsers", language)}</h3>
               <p className="text-3xl font-bold">{userStatus.activeUsers}</p>
@@ -364,8 +367,8 @@ const AdminDashboard = () => {
             </div>
             <div className={themedClass(
               "flex-1 card-hover p-6 rounded-xl text-center shadow",
-              "bg-green-900 text-green-100",
-              "bg-green-200 text-green-900"
+              "bg-orange-900 text-orange-100",
+              "bg-orange-200 text-orange-900"
             )}>
               <h3 className="mb-2 font-bold">{t("inactiveUsers", language)}</h3>
               <p className="text-3xl font-bold">{userStatus.inactiveUsers}</p>
@@ -376,17 +379,17 @@ const AdminDashboard = () => {
           {/* Recent Login Activity */}
           <section className={themedClass(
             "mb-12 p-4 md:p-8 rounded-xl shadow",
-            "bg-[#22304a]",
-            "bg-green-100"
+            "bg-[#33211A]",
+            "bg-orange-100"
           )} style={fadeInUp}>
             <h2 className={themedClass(
               "mb-4 font-bold text-2xl",
-              "text-green-200",
-              "text-green-700"
+              "text-orange-200",
+              "text-orange-700"
             )}>{t("recentLogin", language)}</h2>
             <div style={{ maxHeight: 200, overflowY: "auto" }}>
               {recentLogins.map((entry, idx) => (
-                <div key={idx} className="activity-item flex justify-between p-3 border-b border-green-200">
+                <div key={idx} className="activity-item flex justify-between p-3 border-b border-orange-200">
                   <span>{entry.email}</span>
                   <span>{new Date(entry.dateTime).toLocaleString()}</span>
                 </div>
@@ -398,10 +401,10 @@ const AdminDashboard = () => {
           <section className={themedClass(
             "card-hover p-6 rounded-xl text-center shadow mb-12",
             signupGrowth.isGrowth
-              ? "bg-green-100 text-green-900"
+              ? "bg-orange-100 text-orange-900"
               : "bg-red-100 text-red-700",
             signupGrowth.isGrowth
-              ? "bg-green-50 text-green-900"
+              ? "bg-orange-50 text-orange-900"
               : "bg-red-50 text-red-700"
           )} style={fadeInUp}>
             <h3 className="mb-2 font-bold">{t("signupGrowth", language)}</h3>

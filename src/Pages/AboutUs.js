@@ -28,9 +28,11 @@ const TRANSLATIONS = {
     storyParagraph: 'Founded in 2008, Vitality Wellness began as a small clinic with a big vision...',
     storyCta1: 'View Our Services',
     storyCta2: 'Contact Us',
-    philosophyHeading: 'Our Philosophy',
+    philosophyHeading: 'Our Wellness Philosophy',
+    philosophyText: 'At Sunrise Wellness, we nurture the mind, energize the body, and embrace daily balance. Our holistic approach inspires a vibrant, harmonious lifestyle.',
     numbersHeading: 'By The Numbers',
     teamHeading: 'Meet The Team',
+    teamSubtitle: 'Our talented professionals work together to deliver innovative solutions and create meaningful experiences for our clients.',
     testimonialsHeading: 'In Their Words',
     testimonialsSubtitle: 'Hear from those who\'ve experienced the Vitality difference.',
     testimonial1Name: 'Sarah Johnson',
@@ -45,9 +47,143 @@ const TRANSLATIONS = {
     ctaHeading: 'Begin Your Wellness Journey',
     ctaParagraph: 'Ready to experience the Vitality difference? We\'re here to guide you.',
     ctaBtn1: 'Book a Consultation',
-    ctaBtn2: 'Explore Programs'
+    ctaBtn2: 'Explore Programs',
+    faqHeading: 'Frequently Asked Questions',
+    faqSubtitle: 'Got questions? We’ve got answers! Here are some of the most common things people ask us.',
+    faqQ1: 'What makes your wellness programs unique?',
+    faqA1: 'Our programs combine science-backed methods with holistic practices, creating a personalized experience tailored to your needs.',
+    faqQ2: 'Do you offer online consultations?',
+    faqA2: 'Yes! We provide virtual sessions so you can access expert guidance from the comfort of your home.',
+    faqQ3: 'How soon can I expect results?',
+    faqA3: 'It depends on your goals, but many clients notice improvements in energy and mental clarity within the first few weeks.',
+    faqQ4: 'Are your methods safe for everyone?',
+    faqA4: 'Absolutely. Our experts design every plan considering your unique health profile to ensure safety and effectiveness.',
+    faqBtn: 'Still Have Questions? Contact Us',
+    joinHeading: 'Begin Your Wellness Journey',
+    joinParagraph: 'Ready to experience the Vitality difference? We\'re here to guide you.',
+    joinContact: 'Contact Us',
+    joinServices: 'Explore Services',
+    mission: 'To deliver innovative and client-focused solutions that empower individuals and businesses worldwide, while maintaining excellence, transparency, and long-term value.',
+    vision: 'To be a global leader in providing transformative solutions that inspire trust, foster innovation, and set new benchmarks for service excellence.',
+    missionTitle: 'Our Mission',
+    visionTitle: 'Our Vision',
+    mindfulTitle: 'Mindful Living',
+    mindfulText: 'Meditation, breathwork, and mindfulness exercises for inner peace. Cultivate mental clarity and reduce stress.',
+    nutritionTitle: 'Balanced Nutrition',
+    nutritionText: 'Healthy meals and nutrition tips to energize your body. Personalized plans that fit your lifestyle and health goals.',
+    communityTitle: 'Community Support',
+    communityText: 'Join a wellness community to share growth, support, and motivation. Engage in group activities and events.'
+  },
+  ar: {
+    heroTitle: 'عن رحلتنا الصحية',
+    heroSubtitle: 'حيث يلتقي العلم بالتعاطف لصنع تجارب صحية متغيرة للحياة',
+    heroServices: 'خدماتنا',
+    heroContact: 'اتصل بنا',
+    storyHeading: 'قصتنا',
+    storyParagraph: 'تأسست في 2008، بدأت Vitality Wellness كعيادة صغيرة برؤية كبيرة...',
+    storyCta1: 'عرض خدماتنا',
+    storyCta2: 'اتصل بنا',
+    philosophyHeading: 'فلسفتنا الصحية',
+    philosophyText: 'في Sunrise Wellness، نغذي العقل، وننشط الجسد، ونتبنى التوازن اليومي. نهجنا الشمولي يلهم أسلوب حياة نابضًا ومنسجمًا.',
+    numbersHeading: 'بالأرقام',
+    teamHeading: 'تعرف على الفريق',
+    teamSubtitle: 'يعمل محترفونا الموهوبون معًا لتقديم حلول مبتكرة وخلق تجارب ذات مغزى لعملائنا.',
+    testimonialsHeading: 'بكلماتهم',
+    testimonialsSubtitle: 'استمع إلى من جربوا الفرق مع Vitality.',
+    testimonial1Name: 'سارة جونسون',
+    testimonial1Role: 'ممارسة يوجا',
+    testimonial1Quote: 'غيرت Vitality Wellness نهجي تجاه الصحة.',
+    testimonial2Name: 'مايكل تشين',
+    testimonial2Role: 'هاوي لياقة',
+    testimonial2Quote: 'خطة التغذية الشخصية كانت نقطة تحول.',
+    testimonial3Name: 'د. إميلي رودريغيز',
+    testimonial3Role: 'طبيبة',
+    testimonial3Quote: 'كطبيبة، أقدر نهجهم القائم على الأدلة.',
+    ctaHeading: 'ابدأ رحلتك الصحية',
+    ctaParagraph: 'هل أنت مستعد لتجربة الفرق مع Vitality؟ نحن هنا لإرشادك.',
+    ctaBtn1: 'احجز استشارة',
+    ctaBtn2: 'استكشف البرامج',
+    faqHeading: 'الأسئلة الشائعة',
+    faqSubtitle: 'هل لديك أسئلة؟ لدينا الإجابات! إليك بعض أكثر الأسئلة شيوعًا.',
+    faqQ1: 'ما الذي يجعل برامجكم الصحية فريدة؟',
+    faqA1: 'برامجنا تجمع بين الأساليب العلمية والممارسات الشمولية، لتجربة شخصية تناسب احتياجاتك.',
+    faqQ2: 'هل تقدمون استشارات عبر الإنترنت؟',
+    faqA2: 'نعم! نقدم جلسات افتراضية لتتمكن من الحصول على الإرشاد من منزلك.',
+    faqQ3: 'متى يمكنني توقع النتائج؟',
+    faqA3: 'يعتمد ذلك على أهدافك، لكن العديد من العملاء يلاحظون تحسنًا في الطاقة والوضوح الذهني خلال الأسابيع الأولى.',
+    faqQ4: 'هل طرقكم آمنة للجميع؟',
+    faqA4: 'بالتأكيد. يصمم خبراؤنا كل خطة مع مراعاة ملفك الصحي لضمان الأمان والفعالية.',
+    faqBtn: 'ما زلت تملك أسئلة؟ اتصل بنا',
+    joinHeading: 'ابدأ رحلتك الصحية',
+    joinParagraph: 'هل أنت مستعد لتجربة الفرق مع Vitality؟ نحن هنا لإرشادك.',
+    joinContact: 'اتصل بنا',
+    joinServices: 'استكشف الخدمات',
+    mission: 'تقديم حلول مبتكرة تركز على العميل وتمكن الأفراد والشركات حول العالم، مع الحفاظ على التميز والشفافية والقيمة طويلة الأمد.',
+    vision: 'أن نكون روادًا عالميين في تقديم حلول تحويلية تلهم الثقة وتعزز الابتكار وتضع معايير جديدة للتميز في الخدمة.',
+    missionTitle: 'مهمتنا',
+    visionTitle: 'رؤيتنا',
+    mindfulTitle: 'حياة يقِظة',
+    mindfulText: 'تأمل وتمارين تنفس ويقظة ذهنية للسلام الداخلي. عزز صفاء الذهن وقلل التوتر.',
+    nutritionTitle: 'تغذية متوازنة',
+    nutritionText: 'وجبات صحية ونصائح تغذية لتنشيط جسمك. خطط شخصية تناسب نمط حياتك وأهدافك الصحية.',
+    communityTitle: 'دعم المجتمع',
+    communityText: 'انضم إلى مجتمع صحي للمشاركة والدعم والتحفيز. شارك في الأنشطة والفعاليات الجماعية.'
+  },
+  he: {
+    heroTitle: 'על מסע הבריאות שלנו',
+    heroSubtitle: 'המקום בו המדע פוגש חמלה ליצירת חוויות בריאות משנות חיים',
+    heroServices: 'השירותים שלנו',
+    heroContact: 'צור קשר',
+    storyHeading: 'הסיפור שלנו',
+    storyParagraph: 'נוסדה ב-2008, Vitality Wellness החלה כמרפאה קטנה עם חזון גדול...',
+    storyCta1: 'צפה בשירותים שלנו',
+    storyCta2: 'צור קשר',
+    philosophyHeading: 'הפילוסופיה שלנו',
+    philosophyText: 'ב-Sunrise Wellness אנו מטפחים את הנפש, מעניקים אנרגיה לגוף ומאמצים איזון יומיומי. הגישה ההוליסטית שלנו מעוררת אורח חיים תוסס והרמוני.',
+    numbersHeading: 'במספרים',
+    teamHeading: 'הכירו את הצוות',
+    teamSubtitle: 'המקצוענים המוכשרים שלנו עובדים יחד כדי לספק פתרונות חדשניים וליצור חוויות משמעותיות ללקוחותינו.',
+    testimonialsHeading: 'במילותיהם',
+    testimonialsSubtitle: 'האזינו למי שחווה את ההבדל של Vitality.',
+    testimonial1Name: 'שרה ג\'ונסון',
+    testimonial1Role: 'מתרגלת יוגה',
+    testimonial1Quote: 'Vitality Wellness שינתה את הגישה שלי לבריאות.',
+    testimonial2Name: 'מייקל צ\'ן',
+    testimonial2Role: 'חובב כושר',
+    testimonial2Quote: 'תוכנית התזונה האישית הייתה נקודת מפנה.',
+    testimonial3Name: 'ד\'ר אמילי רודריגז',
+    testimonial3Role: 'רופאה',
+    testimonial3Quote: 'כרופאה, אני מעריכה את הגישה מבוססת הראיות שלהם.',
+    ctaHeading: 'התחל את מסע הבריאות שלך',
+    ctaParagraph: 'מוכן/ה לחוות את ההבדל של Vitality? אנחנו כאן כדי להדריך אותך.',
+    ctaBtn1: 'קבע פגישה',
+    ctaBtn2: 'גלה תוכניות',
+    faqHeading: 'שאלות נפוצות',
+    faqSubtitle: 'יש לך שאלות? לנו יש תשובות! הנה כמה מהשאלות הנפוצות ביותר.',
+    faqQ1: 'מה מייחד את תוכניות הבריאות שלכם?',
+    faqA1: 'התוכניות שלנו משלבות שיטות מבוססות מדע עם פרקטיקות הוליסטיות, לחוויה מותאמת אישית.',
+    faqQ2: 'האם אתם מציעים ייעוץ אונליין?',
+    faqA2: 'כן! אנו מספקים מפגשים וירטואליים כך שתוכל/י לקבל ייעוץ מהבית.',
+    faqQ3: 'מתי אראה תוצאות?',
+    faqA3: 'זה תלוי במטרות שלך, אך רבים מהלקוחות רואים שיפור באנרגיה ובבהירות המנטלית בשבועות הראשונים.',
+    faqQ4: 'האם השיטות שלכם בטוחות לכולם?',
+    faqA4: 'בהחלט. המומחים שלנו בונים כל תוכנית בהתאמה אישית לפרופיל הבריאות שלך.',
+    faqBtn: 'עדיין יש שאלות? צור קשר',
+    joinHeading: 'התחל את מסע הבריאות שלך',
+    joinParagraph: 'מוכן/ה לחוות את ההבדל של Vitality? אנחנו כאן כדי להדריך אותך.',
+    joinContact: 'צור קשר',
+    joinServices: 'גלה שירותים',
+    mission: 'להעניק פתרונות חדשניים וממוקדי לקוח המעצימים אנשים ועסקים ברחבי העולם, תוך שמירה על מצוינות, שקיפות וערך ארוך טווח.',
+    vision: 'להיות מובילים עולמיים במתן פתרונות משני חיים המעוררים אמון, מעודדים חדשנות ומציבים סטנדרטים חדשים למצוינות בשירות.',
+    missionTitle: 'המשימה שלנו',
+    visionTitle: 'החזון שלנו',
+    mindfulTitle: 'חיים מודעים',
+    mindfulText: 'מדיטציה, נשימות ומיינדפולנס לשקט פנימי. טיפוח בהירות מנטלית והפחתת מתחים.',
+    nutritionTitle: 'תזונה מאוזנת',
+    nutritionText: 'ארוחות בריאות וטיפים תזונתיים להמרצת הגוף. תוכניות מותאמות אישית לאורח החיים ולמטרות הבריאות שלך.',
+    communityTitle: 'תמיכת קהילה',
+    communityText: 'הצטרף/י לקהילת בריאות לשיתוף, תמיכה ומוטיבציה. השתתף/י בפעילויות ואירועים קבוצתיים.'
   }
-  // ... (keep your Arabic and Hebrew translations if needed)
 };
 
 const getLanguage = () => {
@@ -176,12 +312,20 @@ const AboutUs = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
   };
 
-  return (
-    <div className={themedClass(
-      "font-sans min-h-screen transition-colors duration-500",
-      "bg-gray-900 text-gray-100",
-      "bg-white text-gray-800"
-    )}>
+    // RTL support
+    const rtlLangs = ["ar", "he"];
+    const dir = rtlLangs.includes(language) ? "rtl" : "ltr";
+
+    return (
+      <div
+        className={themedClass(
+          "font-sans min-h-screen transition-colors duration-500",
+          "bg-gray-900 text-gray-100",
+          "bg-white text-gray-800"
+        )}
+        dir={dir}
+        style={{ direction: dir }}
+      >
       {/* Hero Section */}
       <section className="relative w-full h-screen overflow-hidden">
   {/* Background Video */}
@@ -237,7 +381,7 @@ const AboutUs = () => {
       transition={{ duration: 1, delay: 0.3 }}
       className="text-6xl md:text-7xl font-bold mb-6 text-orange-400 drop-shadow-lg"
     >
-      About Us
+      {t('heroTitle')}
     </motion.h1>
 
     {/* Buttons */}
@@ -247,7 +391,7 @@ const AboutUs = () => {
           to="/services"
           className="font-bold py-3 px-6 rounded-full shadow-lg transition-all inline-block bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 text-white hover:from-orange-500 hover:via-orange-600 hover:to-orange-700"
         >
-          Explore Services
+          {t('heroServices')}
         </Link>
       </motion.div>
 
@@ -256,7 +400,7 @@ const AboutUs = () => {
           to="/contact"
           className="border-2 font-bold py-3 px-6 rounded-full shadow-lg transition-all inline-block border-orange-400 text-orange-400 hover:bg-orange-500 hover:text-white"
         >
-          Contact Us
+          {t('heroContact')}
         </Link>
       </motion.div>
     </div>
@@ -317,10 +461,9 @@ const AboutUs = () => {
           >
             <FaCheckCircle />
           </motion.div>
-          <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Our Mission</h3>
+          <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{t('missionTitle')}</h3>
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-            To deliver innovative and client-focused solutions that empower individuals and businesses worldwide,
-            while maintaining excellence, transparency, and long-term value.
+            {t('mission')}
           </p>
         </motion.div>
 
@@ -341,11 +484,10 @@ const AboutUs = () => {
             whileHover={{ rotate: [0, 2, -2, 0], transition: { duration: 1.2 } }}
           />
           <h2 className="text-3xl lg:text-4xl font-extrabold mt-8 text-orange-600 dark:text-orange-400">
-            Our Story
+            {t('storyHeading')}
           </h2>
           <p className="mt-4 text-gray-700 dark:text-gray-300 max-w-md">
-            We started with a simple goal: to bring clarity, innovation, and trust to every partnership.
-            Today, we are proud to serve clients globally with unmatched quality and integrity.
+            {t('storyParagraph')}
           </p>
         </motion.div>
 
@@ -367,10 +509,9 @@ const AboutUs = () => {
           >
             <FaEye />
           </motion.div>
-          <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Our Vision</h3>
+          <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{t('visionTitle')}</h3>
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-            To be a global leader in providing transformative solutions that inspire trust,
-            foster innovation, and set new benchmarks for service excellence.
+            {t('vision')}
           </p>
         </motion.div>
       </div>
@@ -391,7 +532,7 @@ const AboutUs = () => {
       transition={{ duration: 1 }}
       className="text-5xl font-extrabold text-orange-500 mb-6"
     >
-      Our Wellness Philosophy
+      {t('philosophyHeading')}
     </motion.h2>
 
     <motion.p
@@ -400,8 +541,7 @@ const AboutUs = () => {
       transition={{ duration: 1.5 }}
       className="max-w-2xl mx-auto text-lg text-gray-700 dark:text-gray-300 mb-20"
     >
-      At Sunrise Wellness, we nurture the mind, energize the body, and embrace daily balance.
-      Our holistic approach inspires a vibrant, harmonious lifestyle.
+      {t('philosophyText')}
     </motion.p>
 
     <div className="flex flex-col md:flex-row justify-center items-center gap-12">
@@ -409,18 +549,18 @@ const AboutUs = () => {
       {[
         {
           icon: "🧘‍♀️",
-          title: "Mindful Living",
-          text: "Meditation, breathwork, and mindfulness exercises for inner peace. Cultivate mental clarity and reduce ."
+          title: t('mindfulTitle'),
+          text: t('mindfulText')
         },
         {
           icon: "🥗",
-          title: "Balanced Nutrition",
-          text: "Healthy meals and nutrition tips to energize your body. Personalized plans that fit your lifestyle and health goals."
+          title: t('nutritionTitle'),
+          text: t('nutritionText')
         },
         {
           icon: "🤝",
-          title: "Community Support",
-          text: "Join a wellness community to share growth, support, and motivation. Engage in group activities and ."
+          title: t('communityTitle'),
+          text: t('communityText')
         }
       ].map((feature, idx) => (
         <motion.div
@@ -493,12 +633,11 @@ const AboutUs = () => {
       >
         <h2 className="text-4xl md:text-5xl font-extrabold mb-4
           text-orange-600 dark:text-orange-400">
-          Meet Our Team
+          {t('teamHeading')}
         </h2>
         <p className="text-lg max-w-3xl mx-auto
           text-gray-700 dark:text-gray-300">
-          Our talented professionals work together to deliver innovative solutions and
-          create meaningful experiences for our clients.
+          {t('teamSubtitle')}
         </p>
       </motion.div>
 
@@ -581,7 +720,7 @@ const AboutUs = () => {
           "text-orange-600"
         )}
       >
-        Frequently Asked Questions
+        {t('faqHeading')}
       </h2>
       <p
         className={themedClass(
@@ -590,33 +729,17 @@ const AboutUs = () => {
           "text-gray-700"
         )}
       >
-        Got questions? We’ve got answers! Here are some of the most common things people ask us.
+        {t('faqSubtitle')}
       </p>
     </motion.div>
 
     {/* FAQ Accordion */}
     <div className="space-y-6">
       {[
-        {
-          question: "What makes your wellness programs unique?",
-          answer:
-            "Our programs combine science-backed methods with holistic practices, creating a personalized experience tailored to your needs."
-        },
-        {
-          question: "Do you offer online consultations?",
-          answer:
-            "Yes! We provide virtual sessions so you can access expert guidance from the comfort of your home."
-        },
-        {
-          question: "How soon can I expect results?",
-          answer:
-            "It depends on your goals, but many clients notice improvements in energy and mental clarity within the first few weeks."
-        },
-        {
-          question: "Are your methods safe for everyone?",
-          answer:
-            "Absolutely. Our experts design every plan considering your unique health profile to ensure safety and effectiveness."
-        }
+        { question: t('faqQ1'), answer: t('faqA1') },
+        { question: t('faqQ2'), answer: t('faqA2') },
+        { question: t('faqQ3'), answer: t('faqA3') },
+        { question: t('faqQ4'), answer: t('faqA4') }
       ].map((faq, index) => (
         <motion.div
           key={index}
@@ -679,7 +802,7 @@ const AboutUs = () => {
           "bg-orange-500 text-white hover:bg-orange-600"
         )}
       >
-        Still Have Questions? Contact Us
+  {t('faqBtn')}
       </motion.button>
     </div>
   </div>
@@ -726,25 +849,25 @@ const AboutUs = () => {
       {/* Heading */}
       <motion.h2
         variants={{
-          hidden: { opacity: 0, x: -100 }, // fade-in from left
+          hidden: { opacity: 0, x: -100 },
           visible: { opacity: 1, x: 0 }
         }}
         transition={{ duration: 1 }}
         className="text-4xl md:text-5xl font-extrabold mb-6 text-white drop-shadow-xl"
       >
-        Begin Your Wellness Journey
+        {t('joinHeading')}
       </motion.h2>
 
       {/* Paragraph */}
       <motion.p
         variants={{
-          hidden: { opacity: 0, x: -80 }, // also from left but smaller offset
+          hidden: { opacity: 0, x: -80 },
           visible: { opacity: 1, x: 0 }
         }}
         transition={{ duration: 1 }}
         className="text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed text-white"
       >
-        Ready to experience the Vitality difference? We're here to guide you.
+        {t('joinParagraph')}
       </motion.p>
 
       {/* Buttons */}
@@ -766,7 +889,7 @@ const AboutUs = () => {
             to="/contact"
             className="relative font-bold py-4 px-10 rounded-full shadow-xl inline-block text-lg bg-orange-500 text-white hover:bg-orange-600 hover:shadow-2xl transition-all duration-500 overflow-hidden"
           >
-            <span className="relative z-10">Contact Us</span>
+            <span className="relative z-10">{t('joinContact')}</span>
             {/* Animated Glow */}
             <motion.span
               animate={{ x: ["-100%", "100%"] }}
@@ -786,7 +909,7 @@ const AboutUs = () => {
             to="/services"
             className="relative font-bold py-4 px-10 rounded-full border-2 text-lg border-white text-white hover:bg-white hover:text-orange-600 transition-all duration-500 overflow-hidden"
           >
-            <span className="relative z-10">Explore Services</span>
+            <span className="relative z-10">{t('joinServices')}</span>
             <motion.span
               initial={{ scaleX: 0 }}
               whileHover={{ scaleX: 1 }}

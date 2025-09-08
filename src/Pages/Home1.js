@@ -266,12 +266,20 @@ const achievementDetails = [
   const themedClass = (base, dark, light) =>
     `${base} ${theme === 'dark' ? dark : light}`;
 
+  // RTL support
+  const rtlLangs = ["ar", "he"];
+  const dir = rtlLangs.includes(language) ? "rtl" : "ltr";
+
   return (
-    <div className={themedClass(
-      "min-h-screen flex flex-col items-center justify-center transition-colors duration-500",
-      "bg-gray-900 text-gray-100",
-      "bg-white text-gray-900"
-    )}>
+    <div
+      className={themedClass(
+        "min-h-screen flex flex-col items-center justify-center transition-colors duration-500",
+        "bg-gray-900 text-gray-100",
+        "bg-white text-gray-900"
+      )}
+      dir={dir}
+      style={{ direction: dir }}
+    >
 
 
 
@@ -301,12 +309,12 @@ const achievementDetails = [
   >
     {/* Animated Heading */}
     <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-wide animate-bounce">
-      Nurture Your <span className="text-[#FF7043]">Wellness</span>
+      {t("heroTitle")}
     </h1>
 
     {/* Subtitle with fade effect */}
     <p className="text-lg md:text-2xl mb-6 italic opacity-90 animate-pulse">
-      Discover balance, energy, and a healthier you every day 🌿
+      {t("heroSubtitle")} 🌿
     </p>
 
     {/* Call to Action Button */}
@@ -318,7 +326,7 @@ const achievementDetails = [
         "bg-[#FF7043] text-white hover:bg-[#e85a2a] hover:text-yellow-100"
       )}
     >
-      Begin Your Journey
+      {t("heroCta")}
     </a>
   </div>
 </section>
@@ -338,72 +346,82 @@ const achievementDetails = [
   {/* Decorative Blurred Circle */}
   <div className={themedClass(
     "absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full blur-3xl",
-    "bg-orange-300/20", // dark theme
-    "bg-orange-300/20"  // light theme
+    "bg-orange-300/20", 
+    "bg-orange-300/20"
   )}></div>
 
-  {/* Heading */}
-  <div className="text-center px-6 relative z-10">
+  {/* Animated Heading + Paragraph */}
+  <motion.div
+    className="text-center px-6 relative z-10"
+    initial={{ opacity: 0, y: 50 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 1.5 }}
+  >
     <h2 className={themedClass(
-      "text-5xl font-extrabold mb-6 animate-bounce",
-      "text-orange-400", // dark
-      "text-orange-600"  // light
+      "text-5xl font-extrabold mb-6",
+      "text-orange-400",
+      "text-orange-600"
     )}>
-      Awaken Your Wellness
+      {t("aboutHeading")}
     </h2>
 
-    <p className={themedClass(
-      "text-lg max-w-3xl mx-auto leading-relaxed mb-12",
-      "text-gray-300", // dark
-      "text-gray-700"  // light
-    )}>
-      At Sunrise Wellness, we believe true health is more than just exercise. 
-      It’s about nurturing the mind, energizing the body, and embracing balance every single day.
-    </p>
-  </div>
+    <motion.p
+      className={themedClass(
+        "text-lg max-w-3xl mx-auto leading-relaxed mb-12",
+        "text-gray-300",
+        "text-gray-700"
+      )}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 2 }}
+    >
+      {t("aboutP1")}
+    </motion.p>
+  </motion.div>
 
-  {/* Cards */}
+  {/* Animated Cards */}
   <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full px-6 md:px-12 relative z-10">
     {[
-      { img: image, title: 'Mindful Living', desc: 'Reconnect with your inner peace through guided yoga and meditation practices.' },
-      { img: image2, title: 'Balanced Nutrition', desc: 'Discover healthy, energizing food choices designed to fuel your body and soul.' },
-      { img: image3, title: 'Community Energy', desc: 'Grow together with a supportive community sharing the same wellness journey.' }
+      { img: image, title: t("aboutL1"), desc: t("serviceDesc1") },
+      { img: image2, title: t("aboutL2"), desc: t("serviceDesc2") },
+      { img: image3, title: t("aboutL3"), desc: t("serviceDesc3") }
     ].map((card, idx) => (
       <motion.div
         key={idx}
-        initial={{ opacity: 0, x: idx % 3 === 0 ? -100 : idx % 3 === 1 ? 100 : 0, y: idx % 3 === 2 ? 50 : 0 }}
-        animate={{
-          opacity: [0, 1, 0.8, 1],
-          x: [0, 10, -10, 0],
-          y: [0, -10, 10, 0]
-        }}
-        transition={{
-          repeat: Infinity,
-          repeatType: 'reverse',
-          duration: 5 + idx,
-        }}
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.5 + idx * 0.3 }}
+        whileHover={{ scale: 1.05, boxShadow: "0px 10px 30px rgba(0,0,0,0.3)" }}
         className={themedClass(
-          "p-6 rounded-3xl shadow-2xl transform transition hover:scale-105",
-          "bg-gray-800", // dark card
-          "bg-white"     // light card
+          "p-6 rounded-3xl shadow-2xl transform transition",
+          "bg-gray-800",
+          "bg-white"
         )}
       >
-        <img
+        <motion.img
           src={card.img}
           alt={card.title}
           className="h-64 w-full object-cover rounded-2xl mb-6 shadow-md"
+          initial={{ scale: 1 }}
+          whileHover={{ scale: 1.1 }}
+          transition={{ duration: 0.5 }}
         />
+
         <h3 className={themedClass(
           "text-2xl font-bold mb-4",
-          "text-orange-400", // dark
-          "text-orange-600"  // light
+          "text-orange-400",
+          "text-orange-600"
         )}>
           {card.title}
         </h3>
+
         <p className={themedClass(
           "",
-          "text-gray-300", // dark
-          "text-gray-700"  // light
+          "text-gray-300",
+          "text-gray-700"
         )}>
           {card.desc}
         </p>
@@ -411,20 +429,27 @@ const achievementDetails = [
     ))}
   </div>
 
-  {/* CTA Button */}
-  <div className="flex justify-center mt-16 relative z-10">
+  {/* Animated CTA Button */}
+  <motion.div
+    className="flex justify-center mt-16 relative z-10"
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 1.5 }}
+  >
     <Link
       to="/about"
       className={themedClass(
         "px-12 py-4 rounded-full font-semibold shadow-md transform hover:scale-105 transition-all duration-300",
-        "bg-orange-500 text-white hover:bg-orange-600 hover:shadow-2xl", // dark
-        "bg-orange-500 text-white hover:bg-orange-600 hover:shadow-2xl"  // light
+        "bg-orange-500 text-white hover:bg-orange-600 hover:shadow-2xl",
+        "bg-orange-500 text-white hover:bg-orange-600 hover:shadow-2xl"
       )}
     >
-      Start Your Journey
+  {t("aboutCta")}
     </Link>
-  </div>
+  </motion.div>
 </section>
+
 
 
 
@@ -454,44 +479,17 @@ const achievementDetails = [
       {
         icon: "🧘",
         title: t("serviceTitle1"),
-        desc: `Reconnect with yourself through yoga and meditation. Our guided 
-        sessions are designed for beginners and experts alike, helping you 
-        release stress, improve flexibility, and enhance mindfulness every day.`,
+        desc: t("serviceDesc1"),
       },
       {
         icon: "🥗",
         title: t("serviceTitle2"),
-        desc: `Fuel your body with balanced nutrition crafted by our experts. 
-        We provide personalized meal plans, healthy recipes, and lifestyle tips 
-        to keep you energized and on track with your wellness journey.`,
+        desc: t("serviceDesc2"),
       },
       {
         icon: "🏋️",
         title: t("serviceTitle3"),
-        desc: `From strength training to functional workouts, our fitness 
-        programs help you build resilience, improve posture, and achieve your 
-        physical goals in a sustainable way that keeps you motivated.`,
-      },
-      {
-        icon: "🛌",
-        title: "Sleep Wellness",
-        desc: `Quality sleep is the foundation of good health. Learn techniques 
-        to reset your sleep cycle, manage nighttime stress, and wake up feeling 
-        truly rested and recharged every morning.`,
-      },
-      {
-        icon: "🌿",
-        title: "Holistic Healing",
-        desc: `Healing starts from within. Our holistic practices combine 
-        breathwork, mindfulness, and nature-inspired therapies to restore balance 
-        between mind, body, and soul.`,
-      },
-      {
-        icon: "🤝",
-        title: "Community Support",
-        desc: `Wellness is better together. Join a vibrant community that 
-        motivates, supports, and grows with you — sharing experiences, celebrating 
-        wins, and lifting each other through challenges.`,
+        desc: t("serviceDesc3"),
       },
     ].map((service, idx) => (
       <div
@@ -524,7 +522,7 @@ const achievementDetails = [
       href="/services"
       className="px-12 py-4 rounded-full bg-orange-500 text-white font-semibold shadow-lg hover:bg-orange-600 hover:shadow-2xl transform hover:scale-110 transition-all duration-300"
     >
-      Explore All Services
+  {t("servicesHeading")}
     </a>
   </div>
 
@@ -544,23 +542,22 @@ const achievementDetails = [
   </div>
 </section>
 
-
+/
 
 
       {/* Blog Section */}
       <section className="relative w-full bg-gradient-to-b from-orange-50 via-white to-orange-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-24 overflow-hidden">
   <h2 className="text-5xl font-extrabold text-center text-orange-600 dark:text-orange-400 mb-16 animate-bounce">
-    Our Wellness Journey
+    {t("latestArticles")}
   </h2>
 
   <div className="relative max-w-6xl mx-auto">
     <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-orange-300 dark:bg-orange-600"></div>
 
-    {[ 
-      { time: '2021', title: 'Foundation', desc: 'Sunrise Wellness was founded to empower people towards balanced well-being with a holistic approach.' },
-      { time: '2022', title: 'Growth Phase', desc: 'Expanded our services with personalized fitness coaching, nutrition guidance, and mental wellness workshops.' },
-      { time: '2023', title: 'Digital Expansion', desc: 'Launched our online platform, making wellness resources accessible to everyone, everywhere.' },
-      { time: '2024', title: 'Community Building', desc: 'Created a vibrant online community supporting shared growth, experiences, and wellness practices.' },
+    {[
+      { time: '2021', title: t('blog1Title'), desc: t('blog1Desc') },
+      { time: '2022', title: t('blog2Title'), desc: t('blog2Desc') },
+      { time: '2023', title: t('blog3Title'), desc: t('blog3Desc') },
     ].map((event, idx) => (
       <motion.div
         key={idx}
@@ -627,18 +624,16 @@ const achievementDetails = [
 
       {/* Achievements Grid */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-15 text-center">
-        {achievements.map((item, i) => (
+        {["ach1", "ach2", "ach3", "ach4"].map((key, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }} // animate every time
+            viewport={{ once: false }}
             transition={{ duration: 0.5 }}
             className={themedClass(
               "relative w-64 h-64 p-6 flex flex-col items-center justify-center cursor-pointer overflow-hidden shadow-lg transition-transform duration-300",
-              // Dark mode: custom shape
               "bg-gray-800 hover:bg-gray-700 rounded-[55px_0_55px_0]",
-              // Light mode: fully orange, smooth rounded
               "bg-gradient-to-br from-orange-300 to-orange-400 hover:from-orange-400 hover:to-orange-500 rounded-xl"
             )}
           >
@@ -661,21 +656,8 @@ const achievementDetails = [
                 "text-orange-700"
               )}
             >
-              {achievementLabels[i]}
+              {t(key)}
             </p>
-
-            {/* Hover Text Overlay */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileHover={{ opacity: 1, y: 0 }}
-              className={themedClass(
-                "absolute inset-0 flex flex-col items-center justify-center p-4 text-center transition-opacity duration-300",
-                "bg-gray-800 bg-opacity-90 text-white", // dark mode overlay
-                "bg-orange-50 bg-opacity-95 text-orange-800" // light mode overlay
-              )}
-            >
-              {achievementDetails[i]}
-            </motion.div>
           </motion.div>
         ))}
       </div>
@@ -729,7 +711,7 @@ const achievementDetails = [
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1 }}
     >
-      {t('contactHeading')}
+  {t('contactHeading')}
     </motion.h2>
 
     <motion.p
@@ -738,7 +720,7 @@ const achievementDetails = [
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 0.3 }}
     >
-      {t('contactDesc')}
+  {t('contactDesc')}
     </motion.p>
 
     {/* Contact Button */}
@@ -751,7 +733,7 @@ const achievementDetails = [
         to="/contact"
         className="px-8 py-4 rounded-full shadow-lg transition-all duration-300 transform text-white bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 hover:from-orange-500 hover:via-orange-600 hover:to-orange-700"
       >
-        {t('contactCta')}
+  {t('contactCta')}
       </Link>
     </motion.div>
   </div>

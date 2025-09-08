@@ -16,6 +16,7 @@ const THEME_KEY = 'theme';
 const TRANSLATIONS = {
   en: {
     heroTitle: 'Our services',
+    featuredHeading: 'Featured Wellness Services',
     heroSubtitle: 'Discover our holistic approach to health and wellness',
     heroCta: 'Explore Blogs',
     service1Title: 'Personalized Nutrition',
@@ -67,6 +68,7 @@ const TRANSLATIONS = {
   },
   ar: {
     heroTitle: 'أعد تنشيط عافيتك',
+    featuredHeading: 'خدمات العافية المميزة',
     heroSubtitle: 'اكتشف نهجنا الشامل للصحة والعافية',
     heroCta: 'استكشف المدونات',
     service1Title: 'تغذية شخصية',
@@ -118,6 +120,7 @@ const TRANSLATIONS = {
   },
   he: {
     heroTitle: 'רענן את איכות החיים שלך',
+    featuredHeading: 'שירותי בריאות נבחרים',
     heroSubtitle: 'גלה את הגישה ההוליסטית שלנו לבריאות ורווחה',
     heroCta: 'גלה בלוגים',
     service1Title: 'תזונה מותאמת אישית',
@@ -284,346 +287,361 @@ const ServicesPage = () => {
     }
   ];
 
-  return (
-    <div className={themedClass(
-      "overflow-hidden min-h-screen transition-colors duration-500",
-      "bg-gray-900 text-gray-100",
-      "bg-white text-gray-800"
-    )}>
-      
+    // RTL support
+    const rtlLangs = ["ar", "he"];
+    const dir = rtlLangs.includes(language) ? "rtl" : "ltr";
 
+    return (
+      <div
+        className={themedClass(
+          "overflow-hidden min-h-screen transition-colors duration-500",
+          "bg-gray-900 text-gray-100",
+          "bg-white text-gray-800"
+        )}
+        dir={dir}
+        style={{ direction: dir }}
+      >
       {/* Hero Section */}
-<section className="relative w-full h-screen overflow-hidden">
-  {/* Background Video */}
-  <video
-    className="absolute inset-0 w-full h-full object-cover"
-    autoPlay
-    loop
-    muted
-    playsInline
-  >
-    <source src={backgroudvedio} type="video/mp4" />
-  </video>
+      <motion.section
+        initial={{ opacity: 0, y: -40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        whileHover={{ scale: 1.01 }}
+        className="relative w-full h-screen overflow-hidden"
+      >
+        {/* Background Video */}
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          loop
+          muted
+          playsInline
+        >
+          <source src={backgroudvedio} type="video/mp4" />
+        </video>
 
-  {/* Dark Overlay */}
-  <div className="absolute inset-0 bg-black/70"></div>
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/70"></div>
 
-  {/* Floating Animated Orbs */}
-  {[...Array(6)].map((_, i) => (
-    <motion.div
-      key={i}
-      className="absolute rounded-full opacity-20"
-      style={{
-        width: `${40 + i * 20}px`,
-        height: `${40 + i * 20}px`,
-        top: `${Math.random() * 100}%`,
-        left: `${Math.random() * 100}%`,
-        background: `radial-gradient(circle, rgba(255,149,0,0.6), transparent)`,
-      }}
-      animate={{
-        x: [0, 30 * (i % 2 === 0 ? 1 : -1), 0],
-        y: [0, 20 * (i % 2 === 0 ? 1 : -1), 0],
-      }}
-      transition={{
-        repeat: Infinity,
-        repeatType: "mirror",
-        duration: 8 + i,
-        ease: "easeInOut",
-        delay: i * 0.3,
-      }}
-    />
-  ))}
+        {/* Floating Animated Orbs */}
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full opacity-20"
+            style={{
+              width: `${40 + i * 20}px`,
+              height: `${40 + i * 20}px`,
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              background: `radial-gradient(circle, rgba(255,149,0,0.6), transparent)`,
+            }}
+            animate={{
+              x: [0, 30 * (i % 2 === 0 ? 1 : -1), 0],
+              y: [0, 20 * (i % 2 === 0 ? 1 : -1), 0],
+            }}
+            transition={{
+              repeat: Infinity,
+              repeatType: "mirror",
+              duration: 8 + i,
+              ease: "easeInOut",
+              delay: i * 0.3,
+            }}
+          />
+        ))}
 
-  {/* Content */}
-  <motion.div
-    initial={{ opacity: 0, y: -50 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 1 }}
-    className="relative flex justify-center items-center h-full text-center text-white px-4 z-10"
-  >
-    {/* Live Animated Heading */}
-    <motion.h1
-      animate={{
-        y: [0, -10, 0], // Floating effect
-        scale: [1, 1.02, 1], // Slight pulsing
-      }}
-      transition={{
-        duration: 3,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-      className="text-5xl md:text-7xl font-extrabold text-orange-400 drop-shadow-[0_0_20px_rgba(255,165,0,0.8)]"
-    >
-      {t('heroTitle')}
-    </motion.h1>
-  </motion.div>
+        {/* Content */}
+        <motion.div
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="relative flex justify-center items-center h-full text-center text-white px-4 z-10"
+        >
+          {/* Live Animated Heading */}
+          <motion.h1
+            animate={{
+              y: [0, -10, 0], // Floating effect
+              scale: [1, 1.02, 1], // Slight pulsing
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="text-5xl md:text-7xl font-extrabold text-orange-400 drop-shadow-[0_0_20px_rgba(255,165,0,0.8)]"
+          >
+            {t('heroTitle')}
+          </motion.h1>
+        </motion.div>
 
-  {/* Glowing Circles */}
-  <motion.div
-    className="absolute -top-32 -left-32 w-96 h-96 bg-orange-300/30 rounded-full blur-3xl animate-pulse"
-    animate={{ scale: [1, 1.2, 1], opacity: [0.7, 0.4, 0.7] }}
-    transition={{ repeat: Infinity, duration: 6 }}
-  />
-  <motion.div
-    className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-orange-400/20 rounded-full blur-3xl animate-pulse"
-    animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.3, 0.6] }}
-    transition={{ repeat: Infinity, duration: 7 }}
-  />
-</section>
-
-
-
-
-
-
+        {/* Glowing Circles */}
+        <motion.div
+          className="absolute -top-32 -left-32 w-96 h-96 bg-orange-300/30 rounded-full blur-3xl animate-pulse"
+          animate={{ scale: [1, 1.2, 1], opacity: [0.7, 0.4, 0.7] }}
+          transition={{ repeat: Infinity, duration: 6 }}
+        />
+        <motion.div
+          className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-orange-400/20 rounded-full blur-3xl animate-pulse"
+          animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.3, 0.6] }}
+          transition={{ repeat: Infinity, duration: 7 }}
+        />
+      </motion.section>
 
       {/* Services Grid */}
-      <div className="w-full overflow-hidden py-16 relative bg-gradient-to-br from-orange-100 via-yellow-50 to-pink-100 dark:bg-gray-900">
-  {/* 🌅 Floating Animated Orbs (Light Mode only) */}
-  {[...Array(5)].map((_, i) => (
-    <motion.div
-      key={i}
-      className="absolute rounded-full blur-3xl opacity-30 dark:opacity-0"
-      style={{
-        width: `${80 + i * 30}px`,
-        height: `${80 + i * 30}px`,
-        top: `${Math.random() * 90}%`,
-        left: `${Math.random() * 90}%`,
-        background: `radial-gradient(circle, ${
-          ["#FFA500", "#FFB347", "#FFD580", "#FF9A76", "#FFC870"][i % 5]
-        } 40%, transparent)`,
-      }}
-      animate={{
-        x: [0, 50 * (i % 2 === 0 ? 1 : -1), 0],
-        y: [0, 40 * (i % 2 === 0 ? 1 : -1), 0],
-      }}
-      transition={{
-        repeat: Infinity,
-        repeatType: "mirror",
-        duration: 10 + i,
-        ease: "easeInOut",
-      }}
-    />
-  ))}
-
-  {/* 🌅 Section Heading */}
-  <div className="text-center mb-16 relative z-10">
-    <motion.h2
-      initial={{ opacity: 0, scale: 0.8 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true }}
-      className="text-4xl md:text-5xl font-extrabold tracking-wide bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 bg-clip-text text-transparent dark:text-orange-400"
-    >
-      Our Services
-    </motion.h2>
-
-    {/* Gradient Underline */}
-    <motion.div
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      transition={{ duration: 0.8, delay: 0.3 }}
-      viewport={{ once: true }}
-      className="h-1 w-32 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mx-auto mt-3 origin-left dark:bg-orange-500"
-    />
-  </div>
-
-  {/* 🌅 Service Cards */}
-  <div className="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 px-6 z-10">
-    {services.map((service, index) => (
-      <motion.div
-        key={index}
-        initial={{ opacity: 0, y: 50 }}
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: index * 0.2 }}
+        transition={{ duration: 0.8 }}
+        whileHover={{ scale: 1.01, boxShadow: "0 8px 32px rgba(255,149,0,0.12)" }}
         viewport={{ once: true }}
-        whileHover={{ scale: 1.05 }}
-        className="group relative rounded-2xl p-6 flex flex-col justify-between h-[450px] bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-xl hover:shadow-orange-400/20 transition-all duration-500 border border-transparent hover:border-orange-500/40"
+        className="w-full overflow-hidden py-16 relative bg-gradient-to-br from-orange-100 via-yellow-50 to-pink-100 dark:bg-gray-900"
       >
-        {/* Dynamic Gradient Border */}
-        <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-500 border-4 border-gradient animate-spin-slow bg-gradient-to-r from-yellow-600 via-orange-600 to-red-600 -z-10"></div>
+        {/* 🌅 Floating Animated Orbs (Light Mode only) */}
+        {[...Array(5)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full blur-3xl opacity-30 dark:opacity-0"
+            style={{
+              width: `${80 + i * 30}px`,
+              height: `${80 + i * 30}px`,
+              top: `${Math.random() * 90}%`,
+              left: `${Math.random() * 90}%`,
+              background: `radial-gradient(circle, ${
+                ["#FFA500", "#FFB347", "#FFD580", "#FF9A76", "#FFC870"][i % 5]
+              } 40%, transparent)`,
+            }}
+            animate={{
+              x: [0, 50 * (i % 2 === 0 ? 1 : -1), 0],
+              y: [0, 40 * (i % 2 === 0 ? 1 : -1), 0],
+            }}
+            transition={{
+              repeat: Infinity,
+              repeatType: "mirror",
+              duration: 10 + i,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
 
-        {/* Service Image */}
-        <div className="w-full h-48 rounded-xl overflow-hidden mb-6">
-          <img
-            src={service.icon}
-            alt={service.title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+        {/* 🌅 Section Heading */}
+        <div className="text-center mb-16 relative z-10">
+          <motion.h2
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-extrabold tracking-wide bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 bg-clip-text text-transparent dark:text-orange-400"
+          >
+            {t('heroTitle')}
+          </motion.h2>
+
+          {/* Gradient Underline */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="h-1 w-32 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mx-auto mt-3 origin-left dark:bg-orange-500"
           />
         </div>
 
-        {/* Service Content */}
-        <div className="flex flex-col flex-1 text-center">
-          <h3 className="text-2xl font-bold mb-3 text-orange-600 dark:text-orange-400">
-            {service.title}
-          </h3>
-          <p className="text-gray-700 dark:text-gray-300 text-md mb-6 leading-relaxed">
-            {service.description}
-          </p>
+        {/* 🌅 Service Cards */}
+        <div className="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 px-6 z-10">
+          {services.map((service, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.05 }}
+              className="group relative rounded-2xl p-6 flex flex-col justify-between h-[450px] bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow-xl hover:shadow-orange-400/20 transition-all duration-500 border border-transparent hover:border-orange-500/40"
+            >
+              {/* Dynamic Gradient Border */}
+              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-500 border-4 border-gradient animate-spin-slow bg-gradient-to-r from-yellow-600 via-orange-600 to-red-600 -z-10"></div>
+
+              {/* Service Image */}
+              <div className="w-full h-48 rounded-xl overflow-hidden mb-6">
+                <img
+                  src={service.icon}
+                  alt={service.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+
+              {/* Service Content */}
+              <div className="flex flex-col flex-1 text-center">
+                <h3 className="text-2xl font-bold mb-3 text-orange-600 dark:text-orange-400">
+                  {service.title}
+                </h3>
+                <p className="text-gray-700 dark:text-gray-300 text-md mb-6 leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+
+              {/* Button */}
+              <motion.div
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.95 }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+                className="text-center"
+              >
+                <Link
+                  to="/nutrition"
+                  className="px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-yellow-600 via-orange-600 to-red-600 shadow-lg hover:shadow-orange-500/30 transition-all inline-block dark:bg-orange-600 dark:hover:bg-orange-500"
+                >
+                  {service.buttonText}
+                </Link>
+              </motion.div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Button */}
-        <motion.div
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          animate={{ scale: [1, 1.05, 1] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="text-center"
-        >
-          <Link
-            to="/nutrition"
-            className="px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-yellow-600 via-orange-600 to-red-600 shadow-lg hover:shadow-orange-500/30 transition-all inline-block dark:bg-orange-600 dark:hover:bg-orange-500"
-          >
-            {service.buttonText}
-          </Link>
-        </motion.div>
-      </motion.div>
-    ))}
-  </div>
-
-  {/* Custom CSS */}
-  <style>
-    {`
-      @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-      .animate-spin-slow {
-        animation: spin 12s linear infinite;
-      }
-    `}
-  </style>
-</div>
-
-
-
-
-
-
+        {/* Custom CSS */}
+        <style>
+          {`
+            @keyframes spin {
+              0% { transform: rotate(0deg); }
+              100% { transform: rotate(360deg); }
+            }
+            .animate-spin-slow {
+              animation: spin 12s linear infinite;
+            }
+          `}
+        </style>
+      </motion.section>
 
       {/* CTA Section */}
-      <section className="relative py-32 px-6 lg:px-20 overflow-hidden bg-white dark:bg-gray-900">
-  {/* 🌅 Subtle Animated Orbs */}
-  {[...Array(3)].map((_, i) => (
-    <motion.div
-      key={i}
-      className="absolute rounded-full blur-2xl opacity-20 dark:opacity-10"
-      style={{
-        width: `${60 + i * 40}px`,
-        height: `${60 + i * 40}px`,
-        top: `${Math.random() * 80}%`,
-        left: `${Math.random() * 80}%`,
-        background: `radial-gradient(circle, rgba(255,165,0,0.3), transparent)`,
-      }}
-      animate={{
-        x: [0, 20 * (i % 2 === 0 ? 1 : -1), 0],
-        y: [0, 15 * (i % 2 === 0 ? 1 : -1), 0],
-      }}
-      transition={{
-        repeat: Infinity,
-        repeatType: "mirror",
-        duration: 12 + i,
-        ease: "easeInOut",
-      }}
-    />
-  ))}
-
-  {/* Section Heading */}
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8 }}
-    className="relative z-10 text-center max-w-3xl mx-auto mb-20"
-  >
-    <h2 className="text-4xl md:text-5xl font-extrabold text-orange-400 drop-shadow-lg">
-      Featured Wellness Services
-    </h2>
-    <p className="text-md md:text-lg text-gray-600 dark:text-gray-300 mt-4">
-      Explore our top three wellness services designed to enhance your body and mind.
-    </p>
-  </motion.div>
-
-  {/* Services */}
-  <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-16 max-w-6xl mx-auto">
-    {services.slice(0, 3).map((service, index) => (
-      <motion.div
-        key={index}
-        initial={{ opacity: 0, y: 30 }}
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: index * 0.2 }}
-        className="flex-1 flex flex-col items-center text-center space-y-4 px-4 md:px-6"
+        transition={{ duration: 0.8 }}
+        whileHover={{ scale: 1.01, boxShadow: "0 8px 32px rgba(255,149,0,0.12)" }}
+        viewport={{ once: true }}
+        className="relative py-32 px-6 lg:px-20 overflow-hidden bg-white dark:bg-gray-900"
       >
-        {/* Icon */}
-        <div className="w-24 h-24 flex items-center justify-center rounded-full bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 text-white shadow-lg mb-4">
-          <img
-            src={service.icon}
-            alt={service.title}
-            className="w-12 h-12 object-contain"
+        {/* 🌅 Subtle Animated Orbs */}
+        {[...Array(3)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full blur-2xl opacity-20 dark:opacity-10"
+            style={{
+              width: `${60 + i * 40}px`,
+              height: `${60 + i * 40}px`,
+              top: `${Math.random() * 80}%`,
+              left: `${Math.random() * 80}%`,
+              background: `radial-gradient(circle, rgba(255,165,0,0.3), transparent)`,
+            }}
+            animate={{
+              x: [0, 20 * (i % 2 === 0 ? 1 : -1), 0],
+              y: [0, 15 * (i % 2 === 0 ? 1 : -1), 0],
+            }}
+            transition={{
+              repeat: Infinity,
+              repeatType: "mirror",
+              duration: 12 + i,
+              ease: "easeInOut",
+            }}
           />
+        ))}
+
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 text-center max-w-3xl mx-auto mb-20"
+        >
+          <h2 className="text-4xl md:text-5xl font-extrabold text-orange-400 drop-shadow-lg">
+            {t('featuredHeading')}
+          </h2>
+          <p className="text-md md:text-lg text-gray-600 dark:text-gray-300 mt-4">
+            {t('heroSubtitle')}
+          </p>
+        </motion.div>
+
+        {/* Services */}
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-16 max-w-6xl mx-auto">
+          {services.slice(0, 3).map((service, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              className="flex-1 flex flex-col items-center text-center space-y-4 px-4 md:px-6"
+            >
+              {/* Icon */}
+              <div className="w-24 h-24 flex items-center justify-center rounded-full bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 text-white shadow-lg mb-4">
+                <img
+                  src={service.icon}
+                  alt={service.title}
+                  className="w-12 h-12 object-contain"
+                />
+              </div>
+
+              {/* Service Title */}
+              <h3 className="text-2xl font-bold text-orange-400 dark:text-orange-400">
+                {service.title}
+              </h3>
+
+              {/* Service Description */}
+              <p className="text-gray-700 dark:text-gray-300 text-md leading-relaxed">
+                {service.description}
+              </p>
+
+              {/* Optional Hover Effect */}
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Link
+                  to="/services"
+                  className="mt-4 px-6 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 shadow-md hover:shadow-orange-500/40 transition-all inline-block"
+                >
+                  {service.buttonText}
+                </Link>
+              </motion.div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Service Title */}
-        <h3 className="text-2xl font-bold text-orange-400 dark:text-orange-400">
-          {service.title}
-        </h3>
-
-        {/* Service Description */}
-        <p className="text-gray-700 dark:text-gray-300 text-md leading-relaxed">
-          {service.description}
-        </p>
-
-        {/* Optional Hover Effect */}
+        {/* Sunrise Glow Circles */}
         <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <Link
-            to="/services"
-            className="mt-4 px-6 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 shadow-md hover:shadow-orange-500/40 transition-all inline-block"
-          >
-            Learn More
-          </Link>
-        </motion.div>
-      </motion.div>
-    ))}
-  </div>
+          className="absolute -top-32 -left-32 w-96 h-96 bg-orange-300/20 rounded-full blur-3xl animate-pulse"
+          animate={{ scale: [1, 1.2, 1], opacity: [0.7, 0.4, 0.7] }}
+          transition={{ repeat: Infinity, duration: 6 }}
+        />
+        <motion.div
+          className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-orange-400/20 rounded-full blur-3xl animate-pulse"
+          animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.3, 0.6] }}
+          transition={{ repeat: Infinity, duration: 7 }}
+        />
+      </motion.section>
 
-  {/* Sunrise Glow Circles */}
-  <motion.div
-    className="absolute -top-32 -left-32 w-96 h-96 bg-orange-300/20 rounded-full blur-3xl animate-pulse"
-    animate={{ scale: [1, 1.2, 1], opacity: [0.7, 0.4, 0.7] }}
-    transition={{ repeat: Infinity, duration: 6 }}
-  />
-  <motion.div
-    className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-orange-400/20 rounded-full blur-3xl animate-pulse"
-    animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.3, 0.6] }}
-    transition={{ repeat: Infinity, duration: 7 }}
-  />
-</section>
-
-      {/* --- New Section 1: Success Stories --- */}
+      {/* Success Stories Section */}
       <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
+        whileHover={{ scale: 1.01, boxShadow: "0 8px 32px rgba(255,149,0,0.12)" }}
         viewport={{ once: true }}
         className={themedClass(
           "w-full py-24 px-6 text-center",
-          "bg-[#1E2A38] text-green-200",
-          "bg-green-50 text-green-900"
+          "bg-[#1E2A38] text-orange-200",
+          "bg-orange-50 text-orange-900"
         )}
       >
         <h2 className={themedClass(
           "text-4xl md:text-5xl font-extrabold mb-6 drop-shadow-sm",
-          "text-green-200",
-          "text-green-800"
+          "text-orange-200",
+          "text-orange-800"
         )}>
           {t('successHeading')}
         </h2>
         <p className={themedClass(
           "max-w-4xl mx-auto text-lg md:text-xl mb-12 leading-relaxed",
-          "text-green-100",
-          "text-green-900"
+          "text-orange-100",
+          "text-orange-900"
         )}>
           {t('successBody')}
         </p>
@@ -652,56 +670,57 @@ const ServicesPage = () => {
               className={themedClass(
                 "relative bg-gradient-to-br rounded-2xl shadow-md overflow-hidden p-8 transition-all",
                 "from-[#22304a] to-[#1E2A38]",
-                "from-green-100 to-green-200"
+                "from-orange-100 to-orange-200"
               )}
             >
               {/* Accent strip on top */}
               <div className={themedClass(
                 "absolute top-0 left-0 w-full h-2",
-                "bg-green-400",
-                "bg-green-600"
+                "bg-orange-400",
+                "bg-orange-600"
               )}></div>
 
               {/* Icon in circle */}
               <div className={themedClass(
                 "flex items-center justify-center w-20 h-20 rounded-full text-4xl mb-6 mx-auto shadow-md",
-                "bg-green-700 text-white",
-                "bg-green-600 text-white"
+                "bg-orange-700 text-white",
+                "bg-orange-600 text-white"
               )}>
                 {item.icon}
               </div>
 
               <h3 className={themedClass(
                 "text-2xl font-bold mb-3",
-                "text-green-200",
-                "text-green-800"
+                "text-orange-200",
+                "text-orange-800"
               )}>{item.title}</h3>
               <p className={themedClass(
                 "text-base md:text-lg leading-relaxed",
-                "text-green-100",
-                "text-green-900"
+                "text-orange-100",
+                "text-orange-900"
               )}>{item.desc}</p>
             </motion.div>
           ))}
         </div>
       </motion.section>
 
-      {/* --- New Section 2: Wellness Tips --- */}
+      {/* Wellness Tips Section */}
       <motion.section
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
+        whileHover={{ scale: 1.01, boxShadow: "0 8px 32px rgba(255,149,0,0.12)" }}
         viewport={{ once: true }}
         className={themedClass(
           "w-full py-24 px-6",
           "bg-[#22304a]",
-          "bg-green-50"
+          "bg-orange-50"
         )}
       >
         <h2 className={themedClass(
           "text-4xl md:text-5xl font-extrabold mb-16 drop-shadow-sm text-center",
-          "text-green-200",
-          "text-green-700"
+          "text-orange-200",
+          "text-orange-700"
         )}>
           {t('tipsHeading')}
         </h2>
@@ -734,8 +753,8 @@ const ServicesPage = () => {
               {/* Icon in larger circle */}
               <div className={themedClass(
                 "flex-shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-full text-4xl md:text-6xl flex items-center justify-center shadow-lg",
-                "bg-green-700 text-white",
-                "bg-green-700 text-white"
+                "bg-orange-700 text-white",
+                "bg-orange-700 text-white"
               )}>
                 {tip.icon}
               </div>
@@ -744,13 +763,13 @@ const ServicesPage = () => {
               <div className="text-left flex-1">
                 <h3 className={themedClass(
                   "text-2xl md:text-3xl font-bold mb-3",
-                  "text-green-200",
-                  "text-green-800"
+                  "text-orange-200",
+                  "text-orange-800"
                 )}>{tip.title}</h3>
                 <p className={themedClass(
                   "text-lg md:text-xl leading-relaxed",
-                  "text-green-100",
-                  "text-green-900"
+                  "text-orange-100",
+                  "text-orange-900"
                 )}>
                   {tip.desc}
                 </p>
@@ -760,16 +779,16 @@ const ServicesPage = () => {
         </div>
       </motion.section>
 
-      {/* --- New Section 3: Book a Workshop --- */}
-      <motion.section
-  initial={{ opacity: 0, x: -50 }}
-  whileInView={{ opacity: 1, x: 0 }}
-  transition={{ duration: 1 }}
+      {/* Book a Workshop Section */}
+     <motion.section
+  initial={{ opacity: 0, y: 40 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8 }}
+  whileHover={{ scale: 1.01, boxShadow: "0 8px 32px rgba(255,149,0,0.12)" }}
   viewport={{ once: true }}
   className={themedClass(
     "relative py-32 px-4 sm:px-6 lg:px-8 text-center",
-    "text-white",
-    "text-white-900"
+    "text-white"
   )}
   style={{
     backgroundImage: `url(${backgroundImage})`,
@@ -779,30 +798,18 @@ const ServicesPage = () => {
   }}
 >
   {/* Overlay */}
-  <div className="absolute inset-0 bg-green-900 bg-opacity-50"></div>
+  <div className="absolute inset-0 bg-black bg-opacity-50"></div>
 
   {/* Content */}
   <div className="relative z-10 max-w-3xl mx-auto">
-    <h2
-      className={themedClass(
-        "text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg",
-        "text-white",
-        "text-white-900"
-      )}
-    >
+    <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white drop-shadow-lg">
       {t("workshopHeading")}
     </h2>
 
-    {/* ✅ One-line paragraph */}
-    <p
-      className={themedClass(
-        "text-lg md:text-xl mb-8 drop-shadow-md",
-        "text-green-100",
-        "text-green-900"
-      )}
-    >
-      {t("Join us for an engaging workshop experience.", language)}
-    </p>
+    {/* Centered subheading */}
+    <p className="text-lg md:text-xl mb-8 text-white drop-shadow-md text-center truncate">
+  {t('workshopBody')}
+</p>
 
     {/* Button */}
     <motion.a
@@ -812,17 +819,12 @@ const ServicesPage = () => {
         boxShadow: "0 0 20px rgba(255,255,255,0.5)",
       }}
       whileTap={{ scale: 0.95 }}
-      className={themedClass(
-        "inline-block px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all",
-        "bg-white text-green-600",
-        "bg-green-700 text-white"
-      )}
+      className="inline-block px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all bg-white text-orange-600"
     >
       {t("workshopBtn")}
     </motion.a>
   </div>
 </motion.section>
-
 
     </div>
   );

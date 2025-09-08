@@ -100,6 +100,12 @@ const Header = () => {
 
   // Sync theme with localStorage and document root
   useEffect(() => {
+    // Tailwind expects 'dark' class for dark mode
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     window.dispatchEvent(new Event('theme-changed'));
@@ -216,7 +222,7 @@ const Header = () => {
             >
               <button
                 onClick={() => navigate('/home1')}
-                className={`flex items-center ${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-green-500 transition-colors duration-200`}
+                className={`flex items-center ${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-[#FF7043] transition-colors duration-200`}
                 aria-haspopup="true"
                 aria-expanded={isHomeDropdownOpen}
               >
@@ -227,13 +233,13 @@ const Header = () => {
               </button>
               {isHomeDropdownOpen && (
                 <div className={`absolute top-full left-0 mt-2 w-48 rounded-md shadow-lg border py-2 ${theme === 'dark' ? 'bg-[#1E2A38] border-[#141B25]' : 'bg-white border-gray-200'}`}>
-                  <Link to="/home1" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsHomeDropdownOpen(false)}>{t('home1')}</Link>
-                  <Link to="/home2" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsHomeDropdownOpen(false)}>{t('home2')}</Link>
+                  <Link to="/home1" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsHomeDropdownOpen(false)}>{t('home1')}</Link>
+                  <Link to="/home2" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsHomeDropdownOpen(false)}>{t('home2')}</Link>
                 </div>
               )}
             </div>
 
-            <Link to="/about" className={`${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-green-500 transition-colors duration-200`}>{t('about')}</Link>
+            <Link to="/about" className={`${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-[#FF7043] transition-colors duration-200`}>{t('about')}</Link>
 
             {/* Services Dropdown */}
             <div
@@ -243,7 +249,7 @@ const Header = () => {
             >
               <button
                 onClick={() => navigate('/services')}
-                className={`flex items-center ${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-green-500 transition-colors duration-200`}
+                className={`flex items-center ${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-[#FF7043] transition-colors duration-200`}
                 aria-haspopup="true"
                 aria-expanded={isServicesDropdownOpen}
               >
@@ -254,32 +260,32 @@ const Header = () => {
               </button>
               {isServicesDropdownOpen && (
                 <div className={`absolute top-full left-0 mt-2 w-48 rounded-md shadow-lg border py-2 ${theme === 'dark' ? 'bg-[#1E2A38] border-[#141B25]' : 'bg-white border-gray-200'}`}>
-                  <Link to="/services" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('allServices')}</Link>
-                  <Link to="/Nutrition" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('nutrition')}</Link>
-                  <Link to="/Mindful" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('mindful')}</Link>
-                  <Link to="/Sleep" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('sleep')}</Link>
-                  <Link to="/Stress" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('stress')}</Link>
-                  <Link to="/Holistic" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('holistic')}</Link>
-                  <Link to="/Wellness" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-green-100'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('wellness')}</Link>
+                  <Link to="/services" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('allServices')}</Link>
+                  <Link to="/Nutrition" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('nutrition')}</Link>
+                  <Link to="/Mindful" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('mindful')}</Link>
+                  <Link to="/Sleep" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('sleep')}</Link>
+                  <Link to="/Stress" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('stress')}</Link>
+                  <Link to="/Holistic" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('holistic')}</Link>
+                  <Link to="/Wellness" className={`block px-4 py-2 ${theme === 'dark' ? 'text-white hover:bg-[#22304a]' : 'text-gray-800 hover:bg-[#FF7043]/10'}`} onClick={() => setIsServicesDropdownOpen(false)}>{t('wellness')}</Link>
                 </div>
               )}
             </div>
 
-            <Link to="/blog" className={`${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-green-500 transition-colors duration-200`}>{t('blog')}</Link>
-            <Link to="/contact" className={`${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-green-500 transition-colors duration-200`}>{t('contact')}</Link>
+            <Link to="/blog" className={`${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-[#FF7043] transition-colors duration-200`}>{t('blog')}</Link>
+            <Link to="/contact" className={`${theme === 'dark' ? 'text-white' : 'text-black'} hover:text-[#FF7043] transition-colors duration-200`}>{t('contact')}</Link>
 
             {/* Dark Mode Toggle */}
             <button
-              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-200 ${theme === 'dark' ? 'bg-gray-800 border-gray-700 hover:bg-gray-700' : 'bg-green-100 border-green-300 hover:bg-green-200'}`}
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-200 ${theme === 'dark' ? 'bg-gray-800 border-gray-700 hover:bg-gray-700' : 'bg-[#FF7043]/10 border-[#FF7043] hover:bg-[#FF7043]/20'}`}
               onClick={toggleTheme}
               aria-label="Toggle dark mode"
             >
               {theme === 'dark' ? (
-                <svg className="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-[#FF7043]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m8.66-8.66h-1M4.34 12H3m15.07 4.93l-.71-.71M6.34 6.34l-.71-.71m12.02 12.02l-.71-.71M6.34 17.66l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
               ) : (
-                <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-[#FF7043]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                 </svg>
               )}
@@ -287,7 +293,6 @@ const Header = () => {
 
             {/* Language Selector */}
             <div className="flex items-center">
-              <label htmlFor="language-select" className={`mr-2 text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>{t('languageLabel')}:</label>
               <select
                 id="language-select"
                 value={language}
@@ -303,7 +308,7 @@ const Header = () => {
             {/* Avatar Dropdown */}
             <div className="relative">
               <button
-                className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-semibold focus:outline-none"
+                className="w-10 h-10 rounded-full bg-[#FF7043] flex items-center justify-center text-white font-semibold focus:outline-none"
                 onClick={() => setIsAvatarDropdownOpen(prev => !prev)}
               >
                 {initials}
@@ -359,23 +364,22 @@ const Header = () => {
           <div className="flex items-center justify-between px-4 py-4 border-t">
             {/* Theme Toggle */}
             <button
-              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-200 ${theme === 'dark' ? 'bg-gray-800 border-gray-700 hover:bg-gray-700' : 'bg-green-100 border-green-300 hover:bg-green-200'}`}
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-200 ${theme === 'dark' ? 'bg-gray-800 border-gray-700 hover:bg-gray-700' : 'bg-[#FF7043]/10 border-[#FF7043] hover:bg-[#FF7043]/20'}`}
               onClick={toggleTheme}
               aria-label="Toggle dark mode"
             >
               {theme === 'dark' ? (
-                <svg className="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-[#FF7043]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m8.66-8.66h-1M4.34 12H3m15.07 4.93l-.71-.71M6.34 6.34l-.71-.71m12.02 12.02l-.71-.71M6.34 17.66l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
               ) : (
-                <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-[#FF7043]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                 </svg>
               )}
             </button>
             {/* Language Selector */}
             <div className="flex items-center">
-              <label htmlFor="mobile-language-select" className="mr-2 text-sm text-gray-700">{t('languageLabel')}:</label>
               <select
                 id="mobile-language-select"
                 value={language}
@@ -390,7 +394,7 @@ const Header = () => {
             {/* Avatar */}
             <div className="relative">
               <button
-                className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-semibold focus:outline-none"
+                className="w-10 h-10 rounded-full bg-[#FF7043] flex items-center justify-center text-white font-semibold focus:outline-none"
                 onClick={() => setIsAvatarDropdownOpen(prev => !prev)}
               >
                 {initials}
